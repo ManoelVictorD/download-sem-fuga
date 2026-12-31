@@ -1,0 +1,22 @@
+{
+  "name": "download-sem-fuga",
+  "version": "1.0.0",
+  "description": "Guarda de download para agentes de navegador: valida o nome do arquivo, bloqueia fuga da pasta de destino e devolve o caminho final seguro.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test tests/core.test.mjs",
+    "lint": "node scripts/lint.mjs",
+    "check:frescor": "node scripts/check-frescor.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "links": "node scripts/verificar-links.mjs",
+    "design-lint": "node scripts/design-lint.mjs",
+    "build": "node scripts/build.mjs",
+    "mutation": "node scripts/mutation-check.mjs"
+  }
+}

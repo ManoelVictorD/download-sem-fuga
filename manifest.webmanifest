@@ -1,0 +1,9 @@
+{
+  "name": "Download sem fuga",
+  "short_name": "Download sem fuga",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7f3e8",
+  "theme_color": "#8a4b08",
+  "lang": "pt-BR"
+}

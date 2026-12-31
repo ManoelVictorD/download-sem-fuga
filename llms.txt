@@ -1,0 +1,4 @@
+# Download sem fuga
+
+Guarda de download para agentes de navegador: valida o nome do arquivo, bloqueia fuga da pasta de destino e devolve o caminho final seguro.
+Fonte e recorte em data/fonte.json. Licença MIT.

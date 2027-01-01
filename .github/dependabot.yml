@@ -1,5 +1,18 @@
+# Dependabot com cooldown de 7 dias (baseline A4).
 version: 2
 updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: {interval: weekly, day: monday}
+    open-pull-requests-limit: 5
+    cooldown: {default-days: 7}
+  - package-ecosystem: npm
+    directory: /tools-visual
+    schedule: {interval: weekly, day: monday}
+    open-pull-requests-limit: 5
+    cooldown: {default-days: 7}
   - package-ecosystem: github-actions
     directory: /
-    schedule: {interval: weekly}
+    schedule: {interval: weekly, day: monday}
+    open-pull-requests-limit: 5
+    cooldown: {default-days: 7}

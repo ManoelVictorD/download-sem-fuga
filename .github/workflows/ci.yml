@@ -21,4 +21,66 @@ jobs:
       - run: npm run perf-budget
       - run: npm run links
       - run: npm run design-lint
+      - run: npm run typecheck
+      - run: npm run coverage
+      - run: npm run contrato-dados
+      - run: npm run mutation
       - run: python3 -m compileall -q scripts src 2>/dev/null || true
+  gate-visual:
+    name: Gate visual (axe + regressão + matriz)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: {node-version: 24.24.0}
+      - name: Instalar ferramentas do gate visual
+        run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Gate visual completo
+        env: {CHROMIUM_EXECUTABLE: /usr/bin/google-chrome}
+        run: npm run gate-visual
+      - name: Guardar capturas e baselines
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gate-visual
+          path: tests/visual
+          if-no-files-found: ignore
+  console-check:
+    name: console-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: {node-version: 24.24.0}
+      - run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Console silencioso
+        env: {CHROMIUM_EXECUTABLE: /usr/bin/google-chrome}
+        run: npm run console-check
+  dep-audit:
+    name: Auditoria de dependências
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: {node-version: 24.24.0}
+      - name: npm audit das ferramentas visuais
+        run: npm audit --prefix tools-visual --audit-level=high
+  sbom:
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Gerar SBOM CycloneDX
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with: {path: ., format: cyclonedx-json, output-file: sbom.cdx.json}
+      - name: Guardar SBOM
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: {name: sbom-cyclonedx, path: sbom.cdx.json, if-no-files-found: error}

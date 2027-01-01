@@ -17,9 +17,9 @@ function mostrar(r){ último=r; resultado.className="card nível-"+r.nível; res
   const max=Math.max(...r.série.map(x=>Math.abs(x)),1); const div=document.createElement("div"); div.className="barras"; div.setAttribute("role","img"); div.setAttribute("aria-label",(r.serieRotulo||"Série")+": "+r.série.join(", "));
   for(const v of r.série){ const b=document.createElement("div"); b.className="barra"; b.style.height=Math.max(4,Math.abs(v)/max*120)+"px"; const s=document.createElement("span"); s.textContent=String(Math.round(v*10)/10); b.append(s); div.append(b);} resultado.append(div); }
  estado.textContent="Análise concluida: "+r.título; }
-form.addEventListener("submit",(e)=>{ e.preventDefault(); estado.textContent="Analisando..."; const v={}; for(const c of CONFIG.campos){ const el=document.getElementById("f-"+c.id); v[c.id]=c.tipo==="number"?Number(el.value):el.value; }
+form.addEventListener("submit",(e)=>{ e.preventDefault(); estado.setAttribute("aria-busy","true"); estado.textContent="Carregando a análise do nome e da pasta..."; const v={}; for(const c of CONFIG.campos){ const el=document.getElementById("f-"+c.id); v[c.id]=c.tipo==="number"?Number(el.value):el.value; }
  try{ mostrar(analisar(v)); const hist=JSON.parse(localStorage.getItem("histórico")||"[]"); hist.unshift({quando:new Date().toISOString(),título:último.título}); localStorage.setItem("histórico",JSON.stringify(hist.slice(0,20))); }
- catch(err){ estado.textContent="Erro ao analisar. Confira os campos e tente de novo."; } });
+ catch(err){ estado.textContent="Erro ao analisar. Confira os campos e tente de novo."; } finally{ estado.removeAttribute("aria-busy"); } });
 $("#exportar").addEventListener("click",()=>{ if(!último){ estado.textContent="Análise primeiro para exportar."; return; }
  const blob=new Blob([JSON.stringify(último,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="resultado.json"; a.click(); URL.revokeObjectURL(a.href); });
 $("#limpar").addEventListener("click",()=>{ localStorage.removeItem("histórico"); estado.textContent="Histórico local apagado."; });

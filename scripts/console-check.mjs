@@ -10,7 +10,7 @@ const requireVisual = createRequire(join(raiz, "tools-visual", "package.json"));
 const { chromium } = requireVisual("playwright-core");
 const TIPOS = {".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",
  ".js":"text/javascript; charset=utf-8",".json":"application/json; charset=utf-8",
- ".webmanifest":"application/manifest+json; charset=utf-8",".txt":"text/plain; charset=utf-8"};
+ ".webmanifest":"application/manifest+json; charset=utf-8",".svg":"image/svg+xml",".txt":"text/plain; charset=utf-8"};
 const servidor = createServer((req, res) => {
   const caminho = decodeURIComponent(new URL(req.url, "http://127.0.0.1").pathname);
   const relativo = normalize(caminho === "/" ? "index.html" : caminho.slice(1));
